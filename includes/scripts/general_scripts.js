@@ -367,7 +367,7 @@ function placingsDeclareTie(place1, maxPlace){
 /******************************************************************************/
 
 $( "#createNewEventToggleButton" ).click(function() {
-  $( "#createNewEventField" ).slideToggle( "slow", function() {
+  $( "#createNewEventDiv" ).slideToggle( "slow", function() {
     // Animation complete.
   });
 });
