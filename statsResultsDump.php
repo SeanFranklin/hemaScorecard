@@ -145,7 +145,9 @@ function HemaRatingExportOptions($tournamentList, $questionableMatches){
 
 	<div class='callout warning'>
 		Please submit these results to HEMA Ratings using the
-		<a href='https://submit.hemaratings.com/' target="_blank">Ratings Submission Tool</a>.
+		<a href='https://submit.hemaratings.com/' target="_blank"><b>Ratings Submission Tool</b></a>.
+		<BR><span style='color:red'>Please <b><u>do not</u></b> try to combine/edit these csv files into an xlsx, or some other formatting change.</span>
+		<BR>(They are set up to work properly with the HEMA Ratings tool, and by changing formats you can break stuff and end up taking up a lot of everyone's time to fix the confusion.)
 	</div>
 
 	<form method='POST'>
