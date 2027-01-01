@@ -263,8 +263,8 @@ function displayMatch($matchID,$match, $matchScores, $schoolIDs){
 	$winnerID = $match['winnerID'];
 
 	// Weights of the fonts for fighter 1 and 2
-	$t1 = "h6";
-	$t2 = "h6";
+	$t1 = "span";
+	$t2 = "span";
 
 	if(isset($match['endType'])){
 		$endType = $match['endType'];
@@ -284,9 +284,9 @@ function displayMatch($matchID,$match, $matchScores, $schoolIDs){
 			break;
 		case 'winner':
 			if($winnerID == $id1){
-				$t1 = "h5";
+				$t1 = "b";
 			} else if ($winnerID == $id2){
-				$t2 = "h5";
+				$t2 = "b";
 			}
 			break;
 		case null:
@@ -325,15 +325,17 @@ function displayMatch($matchID,$match, $matchScores, $schoolIDs){
 		</form>
 
 		<ul>
-			<li class='person fighter_1_color'>
-				<<?=$t1?>><?=$topName1?><BR><?=$bottomName1?></<?=$t1?>>
-				<<?=$t1?>><?=$score1?></<?=$t1?>>
+			<li class='match-roster-name person fighter_1_color'>
+				<<?=$t1?>><?=$topName1?>
+				<BR><?=$bottomName1?></<?=$t1?>>
+				<BR><<?=$t1?>><?=$score1?></<?=$t1?>>
 			</li>
 			<li class='versus-item'>
 				vs</li>
-			<li class='person fighter_2_color'>
-				<<?=$t2?>><?=$topName2?><BR><?=$bottomName2?></<?=$t2?>>
-				<<?=$t2?>><?=$score2?></<?=$t2?>>
+			<li class='match-roster-name fighter_2_color'>
+				<<?=$t2?>><?=$topName2?>
+				<BR><?=$bottomName2?></<?=$t2?>>
+				<BR><<?=$t2?>><?=$score2?></<?=$t2?>>
 			</li>
 		</ul>
 	</div>
