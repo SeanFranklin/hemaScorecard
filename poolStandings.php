@@ -65,13 +65,17 @@ if($tournamentID == null){
 ?>
 
 	<?php if($numIncompleteMatches != 0): ?>
-		<div class='large-12 callout secondary text-center'>
-		<p>All pool matches not yet concluded. (<?=$numIncompleteMatches?> remain)<BR>
-		Results may be extrapolated based on matches concluded so far.</p>
+		<div class='large-12 callout warning text-center'>
+		<span style='display: inline-block;'>
+		All pool matches not yet concluded. (<?=$numIncompleteMatches?> remain<?=plrlInv($numIncompleteMatches)?>)<BR>
+		Results are extrapolated based on matches concluded so far.
+		</span>
 		<?php if(ALLOW['EVENT_SCOREKEEP'] == true || ALLOW['VIEW_SETTINGS'] == true): ?>
-			<button class='button hollow' onclick="toggle('incompleteMatchesDiv'); this.textContent = document.getElementById('incompleteMatchesDiv').offsetHeight ? 'Hide Matches' : 'Show Matches';">
+			<span style='display: inline-block; vertical-align: top;'>
+			<button class='button hollow no-bottom' onclick="toggle('incompleteMatchesDiv'); this.textContent = document.getElementById('incompleteMatchesDiv').offsetHeight ? 'Hide Matches' : 'Show Matches';">
 				Show Matches
 			</button>
+			</span>
 			<div id='incompleteMatchesDiv' class='callout hidden'>
 				<?php displayIncompleteMatches($incompleteMatches);?>
 			</div>
