@@ -846,7 +846,7 @@ function tournamentListForHeader(){
 	<li>
 
 	<?php if($_SESSION['tournamentID'] == null): ?>
-		<span class='button success hollow' style='margin-bottom: 0px'>Select Tournament</span>
+		<span class='button success' style='margin-bottom: 0px'>Select Tournament</span>
 	<?php else: ?>
 		<a href='#' class='button hollow title-bar'><?= $currentTournamentName ?></a>
 	<?php endif ?>
