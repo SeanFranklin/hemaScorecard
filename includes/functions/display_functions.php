@@ -4390,17 +4390,19 @@ function displayFloorMapButton(){
 		return;
 	}
 
-	$imgHtml = "<img class='image-box' src='{$fullPath}'>";
+	$imgHtml = "<img src='{$fullPath}'>";
 ?>
 
-	<a class='button tiny alert hollow' id='floor-map-toggle-button'
-		onclick="logistics_toggleFloormap()">
+	<a class='button tiny alert hollow' id='floor-map-toggle-button' data-open="floor-map-reveal">
 		Event Map
 	</a>
 
-	<div class='hidden' id='floor-map'>
+	<div class='reveal' id='floor-map-reveal' data-reveal>
 		<?=$imgHtml?>
-	<BR><BR>
+			<!-- Reveal close button -->
+		<button class='close-button' data-close aria-label='Close modal' type='button'>
+			<span aria-hidden='true'>&times;</span>
+		</button>
 	</div>
 
 <?php
