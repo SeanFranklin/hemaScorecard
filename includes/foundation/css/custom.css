@@ -1103,18 +1103,19 @@ div.clickable:active:hover {
   align-items: center;
   text-align: left;
   justify-content: flex-start;
+  color: #6A89A7;
 }
 
 .drop-down-separator::before{
   content: '';
     width: 0.4em;
-  border-bottom: 1px solid #FFF;
+  border-bottom: 1px solid #6A89A7;
 }
 
 .drop-down-separator::after {
   content: '';
   flex: 10;
-  border-bottom: 1px solid #FFF;
+  border-bottom: 1px solid #6A89A7;
 }
 
 .drop-down-separator:not(:empty)::before {
