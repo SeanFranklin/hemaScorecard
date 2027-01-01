@@ -1385,23 +1385,6 @@ table tr.match-queue{
 	font-style: normal;
 }
 
-/* Unplayed matches: muted text and a dashed outline (fading the whole card made it unreadable) */
-.match-incomplete{
-	color: var(--hs-muted);
-}
-
-.match-item.match-incomplete{
-	border-style: dashed;
-}
-
-.match-ignore{
-	color:grey;
-}
-
-.match-doubleOut{
-	color: var(--hs-double-out);
-}
-
 .last-to-elims{
 	border-bottom: 1px solid black;
 }
@@ -1895,6 +1878,12 @@ legend h4 {
 /* __ Match Styling ___________________________________________________________________________________ */
 /* ____________________________________________________________________________________________________ */
 
+.pool-match-group {
+  background-color: #e8ebef;
+  padding:0px;
+  padding-top:10px;
+  margin-bottom: 40px;
+}
 
 .match-roster-name{
   font-size:0.8em;
@@ -1907,6 +1896,25 @@ legend h4 {
   border-width:1px;
   border-color: var(--hs-border);
   margin-bottom:1rem;
+  background-color: white;
+}
+
+/* Unplayed matches: muted text and a dashed outline (fading the whole card made it unreadable) */
+.match-incomplete{
+  /*color: var(--hs-muted);*/
+}
+
+.match-item.match-incomplete{
+  border-style: dashed;
+  background-color: #F3F3F6;
+}
+
+.match-ignore{
+  color:grey;
+}
+
+.match-doubleOut{
+  color: var(--hs-double-out);
 }
 
 /**.match-item:hover {
