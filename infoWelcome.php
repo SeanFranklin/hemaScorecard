@@ -20,6 +20,7 @@ include('includes/header.php');
 	$eventsToShow['active'] = [];
 	$eventsToShow['recent'] = [];
 	$eventsToShow['published'] = [];
+	$eventsToShow['upcoming'] = [];
 
 	$isAnyEventActive = false;
 

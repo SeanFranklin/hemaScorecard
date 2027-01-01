@@ -1500,6 +1500,8 @@ function edit_tournamentDisplayPerMatch($tournamentID = 0){
 	if($tournamentID !=  0){
 		$formatID = getTournamentFormat($tournamentID);
 		$displayStandingsPerMatch = readOption('T', $tournamentID, 'DISPLAY_STANDINGS_PER_MACH');
+	} else {
+		$displayStandingsPerMatch = 0;
 	}
 
 	if($formatID != FORMAT_MATCH){

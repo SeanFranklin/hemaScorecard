@@ -276,16 +276,16 @@ function helpDisplayOrganizer(){
 <div class='large-9 medium-12'>
 <div class='grid-x'>
 
-	<div class='large-4 medium-4' style='margin-bottom: 15px;'>
-		<ul>
+	<div class='large-4 medium-4'>
+		<ul class='no-bottom'>
 		<li><a href='#gettingStarted'>Getting Started</a></li>
 		<li><a href='#setUpEvent'>Setting Up An Event</a></li>
 		<li><a href='#endUpEvent'>Concluding An Event</a></li>
 		<li><a href='#eventStatus'>Event Status</a></li>
 		</ul>
 	</div>
-	<div class='large-4 medium-4 cell' style='margin-bottom: 15px;'>
-		<ul>
+	<div class='large-4 medium-4 cell'>
+		<ul class='no-bottom'>
 		<li><a href='#createTournaments'>Creating Tournaments</a></li>
 		<li><a href='#addParticipants'>Adding Event Participants</a></li>
 		<li><a href='#setupTournaments'>Setting Up Tournaments</a></li>
@@ -293,7 +293,7 @@ function helpDisplayOrganizer(){
 		</ul>
 	</div>
 	<div class='large-4 medium-4 cell'>
-		<ul>
+		<ul class='no-bottom'>
 		<li><a href='#runningPools'>Running Pools</a></li>
 		<li><a href='#runningBracket'>Running Elimination Brackets</a></li>
 		<li><a href='#runningMatch'>Scoring Matches</a></li>
