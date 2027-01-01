@@ -1183,6 +1183,8 @@ table tr.match-queue{
 
 .conclude-match-button{
   border: 1px solid black;
+  color: black;
+  padding:0.7em 0 0.7em 0;
 }
 
 .link-table:hover{

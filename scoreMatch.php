@@ -2445,7 +2445,7 @@ function createSideBar($matchInfo){
 			<?php
 				$winButton1 = "
 				<div class='small-6 medium-12 large-6 cell match-winner-button-div'>
-					<button class='button large success no-bottom expanded conclude-match-button'
+					<button class='button large  no-bottom expanded conclude-match-button'
 						style='background-color:{$colorCode1};'
 						name='matchWinnerID' value='{$fighter1ID}' {$lockInputs} >
 						{$name1}
@@ -2454,7 +2454,7 @@ function createSideBar($matchInfo){
 
 				$winButton2 = "
 				<div class='small-6 medium-12 large-6 cell match-winner-button-div'>
-					<button class='button large success no-bottom expanded conclude-match-button'
+					<button class='button large  no-bottom expanded conclude-match-button'
 						style='background-color:{$colorCode2}; '
 						name='matchWinnerID' value='{$fighter2ID}' {$lockInputs} >
 						{$name2}
