@@ -295,7 +295,17 @@ function addNewEventMenu(){
 	<a class='button hollow' id="createNewEventToggleButton">
 		Create New Event
 	</a>
-	<fieldset class='fieldset cell large-6 hidden' id='createNewEventField'>
+	<div class='cell hidden' id='createNewEventDiv'>
+	<div class='grid-x grid-margin-x '>
+
+	<div class='cell large-3 callout success'>
+		<h4>What is a valid event?</h4>
+		<p>Scorecard is for open, multi-club, events and <u>not</u> in-house/internal events.</p>
+		<p>There is no limit on the size of the event, as long as it's clearly a real event with people from multiple clubs attending. Small local ones are completely ok.</p>
+		<p>Non-tournament events are also ok. Sometimes people use this for advertising/scheduling/etc.</p>
+	</div>
+
+	<fieldset class='fieldset cell large-7'>
 	<legend><h4>Add New Event</h4></legend>
 	<form method='POST'>
 		<input type='hidden' name='formName' value='addNewEvent'>
@@ -304,6 +314,7 @@ function addNewEventMenu(){
 			<tr>
 				<td>
 					Meta Event
+					<?=tooltip("Leave OFF for almost all events.<BR>This is for things like leagues, which take results from multiple events but don't have tournaments of their own.")?>
 				</td>
 				<td>
 					<input type='hidden' name='eventInfo[isMetaEvent]' value='0'>
@@ -320,6 +331,9 @@ function addNewEventMenu(){
 
 	</form>
 	</fieldset>
+
+	</div>
+	</div>
 
 <?php }
 
@@ -418,16 +432,19 @@ function entryFields($eventInfo){
 		<td>Event Name</td>
 		<td>
 			<input class='no-bottom' type='text' required
-				name='eventInfo[eventName]' value="<?=$eventInfo['eventName']?>">
+				name='eventInfo[eventName]' value="<?=$eventInfo['eventName']?>"
+				placeholder='The year will be added to the end automatically'>
 		</td>
 	</tr>
-	<tr>
+	<!--<tr>
 		<td>Abbreviation</td>
 		<td>
 			<input class='no-bottom' type='text'
 				name='eventInfo[eventAbbreviation]' value="<?=$eventInfo['eventAbbreviation']?>">
 		</td>
-	</tr>
+	</tr>-->
+	<input class='no-bottom' type='hidden'
+				name='eventInfo[eventAbbreviation]' value="<?=$eventInfo['eventAbbreviation']?>">
 	<tr>
 		<td>Start Date</td>
 		<td>
@@ -454,7 +471,8 @@ function entryFields($eventInfo){
 		<td>Province/State</td>
 		<td>
 			<input class='no-bottom' type='text'
-				name='eventInfo[eventProvince]' value="<?=$eventInfo['eventProvince']?>">
+				name='eventInfo[eventProvince]' value="<?=$eventInfo['eventProvince']?>"
+				placeholder='Only for large countries'>
 		</td>
 	</tr>
 

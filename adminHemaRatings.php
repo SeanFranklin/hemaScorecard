@@ -44,7 +44,7 @@ if($_SESSION['eventID'] == null){
 
 	</div>
 
-<?
+<?php
 }
 include('includes/footer.php');
 
@@ -246,7 +246,7 @@ function formEntry($item, $field, $hemaRatingInfo){
 	</tr>
 
 
-<?
+<?php
 }
 
 /**********************************************************************/
@@ -280,7 +280,7 @@ function confirmPaddles($field, $value){
 			<span class='grey-text'><?=$str?></span>
 		</div>
 
-	<?
+	<?php
 	}
 }
 
@@ -302,7 +302,7 @@ function schoolSelectDropDown($selectedID = null){
 		</option>
 	<?php endforeach?>
 
-<?
+<?php
 }
 
 /******************************************************************************/

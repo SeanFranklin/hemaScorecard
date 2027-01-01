@@ -119,9 +119,6 @@ function processPostData(){
 			case 'deleteFromEvent':
 				deleteFromEvent();
 				break;
-			case 'changeSchool':
-				$_SESSION['newParticipantsSchoolID'] = $_POST['schoolID'];
-				break;
 			case 'addEventParticipantsMode':
 				if(isset($_POST['newParticipantsMode'])){
 					$_SESSION['addEventParticipantsMode'] = $_POST['newParticipantsMode'];
@@ -992,7 +989,7 @@ function processToS($ToS){
 
 	if(ALLOW['EVENT_MANAGEMENT'] == false){ return;}
 
-	if(count($ToS['checkboxes']) < $ToS['numCheckboxes']){
+	if(count($ToS['checkboxes'] ?? []) < $ToS['numCheckboxes']){
 		$_SESSION['alertMessages']['userErrors'][] = "Please completely fill in the Terms of Service agreement";
 		return;
 	}

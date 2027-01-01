@@ -106,10 +106,13 @@ function customRankingCriteria(){
 		'ties'              => ['Ties', 'DESC'],
 		'matches'           => ['Matches', 'DESC'],
 		'pointsFor'         => ['Points For', 'DESC'],
+		'AbsPointsFor'      => ['Abs Points For', 'DESC'],
 		'hitsFor'           => ['Hits For', 'DESC'],
+		'numCleanHits'      => ['Clean Hits', 'DESC'],
 		'losses'            => ['Losses', 'ASC'],
 		'doubles'           => ['Doubles', 'ASC'],
 		'pointsAgainst'     => ['Points Against', 'ASC'],
+		'AbsPointsAgainst'  => ['Abs Points Against', 'ASC'],
 		'hitsAgainst'       => ['Hits Against', 'ASC'],
 		'afterblowsAgainst' => ['Afterblows Against', 'ASC'],
 		'numPenalties'      => ['Penalties - All','ASC'],
@@ -467,6 +470,9 @@ function query($sql){
 function connectToDB(){
 // Connects to database
 // Relies on constants DATABASE_HOST, DATABASE_USER, DATABASE_PASSWORD, PRIMARY_DATABASE
+
+	// PHP 8.1+ throws on SQL errors by default; keep returning false so checkMySQL() handles them
+	mysqli_report(MYSQLI_REPORT_OFF);
 
 	//establishes database connection
 	$connection = ($GLOBALS["___mysqli_ston"] = mysqli_connect(DATABASE_HOST, DATABASE_USER, DATABASE_PASSWORD, PRIMARY_DATABASE));

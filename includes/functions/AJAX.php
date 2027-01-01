@@ -213,6 +213,20 @@ case 'newExchange': {
 
 /******************************************************************************/
 
+case 'fighterSearch': {
+// Autocomplete for the event roster entry form (RosterEntry in
+// roster_management_scripts.js). Searched server side because the full
+// system roster is far too large to embed in the page.
+
+	if(ALLOW['EVENT_MANAGEMENT'] == false){ break; }
+
+	$fighters = searchSystemRosterNotInEvent($_SESSION['eventID'],
+					(string)@$_REQUEST['firstName'], (string)@$_REQUEST['lastName']);
+	echo json_encode($fighters, JSON_INVALID_UTF8_SUBSTITUTE);
+} break;
+
+/******************************************************************************/
+
 case 'fighterInfo': {
 
 	$rosterID = (int)$_REQUEST['rosterID'];
@@ -950,7 +964,7 @@ case 'penaltyEscalation': {
 case 'getDataForYear': {
 
 	$year = (int)$_REQUEST['year'];
-	$futureView = (boolean)(@$_SESSION['stats']['futureView']);
+	$futureView = (bool)(@$_SESSION['stats']['futureView']);
 
 	switch($_REQUEST['dataType']){
 		case 'events-by-country':	{$retVal = getAnnualEventsByCountry($year, $futureView); break;}
@@ -1291,7 +1305,7 @@ case 'judgeEval': {
 		$roleClause = "AND logisticsRoleID IN ({$roleIDs})";
 	}
 
-	$hideWhiteCards = (boolean)readOption('E', $eventID, 'HIDE_WHITE_CARD_PENALTIES');
+	$hideWhiteCards = (bool)readOption('E', $eventID, 'HIDE_WHITE_CARD_PENALTIES');
 
 
 	/* __ Parse Exchanges _______________________________________________________________ */

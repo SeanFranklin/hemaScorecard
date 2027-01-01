@@ -727,7 +727,7 @@ function _SwissScore_calculateScore($tournamentID, $groupSet = 1){
 		}
 
 		// Calculate the winner and loser scores
-		$winnerCalc = ($winnerScore - $loserScore) / $winnerScore;
+		$winnerCalc = ($winnerScore == 0) ? 0 : ($winnerScore - $loserScore) / $winnerScore; // a 0 to negative win would divide by zero
 		$loserCalc = 0;
 
 		// These values may not exist, in which case they should be evaluated as zero.
@@ -2191,7 +2191,7 @@ function pool_DisplayResults($tournamentID, $groupSet = 1, $showTeams = false){
 	// Normalize display feature changes the table to show the average value per match
 	// instead of the total. This is only GUI, as numbers are auto-normalized in the
 	// standings calculation.
-	$normalizeDisplay = (boolean)readOption('T', $tournamentID, 'DISPLAY_STANDINGS_PER_MACH');
+	$normalizeDisplay = (bool)readOption('T', $tournamentID, 'DISPLAY_STANDINGS_PER_MACH');
 	if($normalizeDisplay != false){
 		$normalize = getNormalization($tournamentID, $groupSet) - 1;
 		$normalize = max($normalize, 0);
@@ -2482,6 +2482,12 @@ function pool_GeneratePools($specifications){
 		$useSchools = false;
 	}
 
+	if($specifications['avoidCountryFights'] == true){
+		$useCountries = true;
+	} else {
+		$useCountries = false;
+	}
+
 	if($specifications['useSubGroups'] == true){
 		$useSubGroups = true;
 		$subGroupOrder = "subGroupNum DESC,";
@@ -2494,10 +2500,11 @@ function pool_GeneratePools($specifications){
 
 	switch($specifications['seedMethod']){
 		case 'seedList':
-			$sql = "SELECT rosterID, rating, schoolID, subGroupNum
+			$sql = "SELECT rosterID, rating, schoolID, countryIso2, subGroupNum
 					FROM eventTournamentRoster as eTR
 					INNER JOIN eventRoster USING(rosterID)
 					LEFT JOIN eventRatings USING(tournamentRosterID)
+					LEFT JOIN systemSchools USING(schoolID)
 					WHERE tournamentID = {$tournamentID}
 					AND (	SELECT COUNT(*)
 							FROM eventIgnores eI
@@ -2550,10 +2557,11 @@ function pool_GeneratePools($specifications){
 			break;
 
 		case 'poolStanding':
-			$sql = "SELECT rosterID, `rank`, schoolID, 0 AS subGroupNum
+			$sql = "SELECT rosterID, `rank`, schoolID, countryIso2, 0 AS subGroupNum
 					FROM eventStandings AS eS
 					INNER JOIN eventRoster USING(rosterID)
 					INNER JOIN eventTournamentRoster AS eTR USING(rosterID)
+					LEFT JOIN systemSchools USING(schoolID)
 					WHERE eS.tournamentID = {$tournamentID}
 					AND eTR.tournamentID = {$tournamentID}
 					AND groupSet = {$lastGroupSet}
@@ -2588,10 +2596,11 @@ function pool_GeneratePools($specifications){
 			break;
 		case 'random':
 		default:
-			$sql = "SELECT rosterID, 0 AS rating, schoolID, subGroupNum
+			$sql = "SELECT rosterID, 0 AS rating, schoolID, countryIso2, subGroupNum
 					FROM eventTournamentRoster as eTR
 					INNER JOIN eventRoster USING(rosterID)
 					LEFT JOIN eventRatings USING(tournamentRosterID)
+					LEFT JOIN systemSchools USING(schoolID)
 					WHERE tournamentID = {$tournamentID}
 					AND (	SELECT COUNT(*)
 							FROM eventIgnores eI
@@ -2698,11 +2707,13 @@ $a = false;
 		unset($numInPools);
 		unset($poolRatings);
 		unset($poolSchools);
+		unset($poolCountries);
 		unset($poolPoints);
 		for($i = $startPoolNum;$i <= $endPoolNum; $i++){
 			$numInPools[$i] = 0;
 			$poolRatings[$i] = 0;
 			$poolSchools[$i] = [];
+			$poolCountries[$i] = [];
 			$poolRefights[$i] = 0;
 		}
 
@@ -2728,6 +2739,9 @@ $a = false;
 			}
 			if($useSchools == true){
 				$schoolPoints = generate_SameSchoolPoints($poolSchools,$fighter['schoolID']);
+			}
+			if($useCountries == true){
+				$countryPoints = generate_SameCountryPoints($poolCountries,$fighter['countryIso2']);
 			}
 			if($useRefights == true){
 				$refightPoints = generate_RefightPoints($poolRefights,
@@ -2760,6 +2774,9 @@ $a = false;
 				if($useSchools == true){
 					$poolPoints[$i] += $schoolPoints[$i];
 				}
+				if($useCountries == true){
+					$poolPoints[$i] += $countryPoints[$i];
+				}
 				if($useRefights == true){
 					$poolPoints[$i] += $refightPoints[$i];
 				}
@@ -2787,6 +2804,7 @@ $a = false;
 									$sizePoints,
 									@$ratingPoints,
 									@$schoolPoints,
+									@$countryPoints,
 									@$refightPoints);
 			}
 
@@ -2797,6 +2815,12 @@ $a = false;
 				$poolSchools[$poolToAddTo][$fighter['schoolID']]++;
 			} else {
 				$poolSchools[$poolToAddTo][$fighter['schoolID']] = 1;
+			}
+
+			if(isset($poolCountries[$poolToAddTo][$fighter['countryIso2']])){
+				$poolCountries[$poolToAddTo][$fighter['countryIso2']]++;
+			} else {
+				$poolCountries[$poolToAddTo][$fighter['countryIso2']] = 1;
 			}
 
 			$numSpotsLeft--;
@@ -2961,9 +2985,30 @@ function pool_AddByeStandings($fighterStats, $tournamentID, $groupSet){
 			continue;
 		}
 		$fighterStats[$rosterID] = [
-			'groupID' => (int)$bye['groupID'],
-			'matches' => 1,
-			'wins' => 1,
+			'groupID' 			=> (int)$bye['groupID'],
+			'matches' 			=> 1,
+			'wins' 				=> 1,
+			'losses'			=> 0,
+			'score'				=> 0,
+			'ties'				=> 0,
+			'pointsFor' 		=> 0,
+			'pointsAgainst' 	=> 0,
+			'hitsFor'			=> 0,
+			'hitsAgainst' 		=> 0,
+			'afterblowsFor' 	=> 0,
+			'afterblowsAgainst' => 0,
+			'doubles' 			=> 0,
+			'noExchanges' 		=> 0,
+			'AbsPointsFor' 		=> 0,
+			'AbsPointsAgainst' 	=> 0,
+			'AbsPointsAwarded' 	=> 0,
+			'numPenalties' 		=> 0,
+			'numYellowCards' 	=> 0,
+			'numRedCards' 		=> 0,
+			'penaltiesAgainstOpponents' => 0,
+			'penaltiesAgainst'	=> 0,
+			'doubleOuts' 		=> 0,
+			'numCleanHits'      => 0,
 		];
 	}
 
