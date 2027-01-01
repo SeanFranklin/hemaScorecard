@@ -13,7 +13,7 @@
 include_once('includes/config.php');
 
 $vJ = '?=1.10.1'; // Javascript Version
-$vC = '?=1.5.3'; // CSS Version
+$vC = '?=2.5.3'; // CSS Version
 
 if(    ALLOW['EVENT_MANAGEMENT'] == true
 	|| ALLOW['VIEW_SETTINGS'] == true
@@ -801,7 +801,7 @@ function eventNameListSelectOptions($eventID){
 	// is the one that is selected.
 	$notAlreadySelected = 1;
 
-	echo "<option disabled>-- Recent & Upcoming -------------------------------</option>";
+	echo "<option disabled>__ Recent & Upcoming _______________________________</option>";
 
 	foreach($newList as $event){
 		if(compareDates($event['eventStartDate']) > 14){ continue; }
@@ -815,7 +815,7 @@ function eventNameListSelectOptions($eventID){
 	<?php
 	}
 
-	echo "<option disabled>-- Full List ---------------------------------------</option>";
+	echo "<option disabled>__ Full List ________________________________________</option>";
 
 	foreach($allList as $event){
 	?>
@@ -846,7 +846,7 @@ function tournamentListForHeader(){
 	<li>
 
 	<?php if($_SESSION['tournamentID'] == null): ?>
-		<span class='button success hollow' style='margin-bottom: 0px'>Select Tournament</span>
+		<span class='button success' style='margin-bottom: 0px'>Select Tournament</span>
 	<?php else: ?>
 		<a href='#' class='button hollow title-bar'><?= $currentTournamentName ?></a>
 	<?php endif ?>

@@ -71,9 +71,10 @@ if($typeSelect == null){
 			<label id='logInEventListDiv' class='<?=$eventListVisibility?>'>
 				<span>Event</span>
 				<select id='logInEventID' name='logInData[eventID]'  onchange="logInEventToggle('logInEventID')">
-					<option selected disabled>- Open ------------------------</option>
+					<option selected disabled></option>
+					<option disabled>_ Tournaments ____________________</option>
 					<?php populateEventSelectFields($openEvents, $defaultEventID); ?>
-					<option disabled>- Leagues -----------------------</option>
+					<option disabled>_ Leagues _______________________</option>
 					<?php populateEventSelectFields($metaEvents, $defaultEventID); ?>
 				</select>
 			</label>

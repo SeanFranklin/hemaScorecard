@@ -548,7 +548,7 @@ function edit_tournamentName($tournamentID){
 					<?php endif ?>
 
 					<option disabled>
-						- Most Popular: ----------------
+						_ Most Popular ______________
 					</option>
 
 					<?php foreach($weaponListPopular as $ID => $name): ?>
@@ -558,7 +558,7 @@ function edit_tournamentName($tournamentID){
 					<?php endforeach ?>
 
 					<option disabled>
-						- By Name: ---------------------
+						_ By Name ____________________
 					</option>
 
 					<?php foreach($weaponListName as $ID => $name): ?>
@@ -799,18 +799,16 @@ function edit_tournamentRankingType($tournamentID = 0){
 
 				<option disabled <?=$nullOptionSelected?>></option>
 
+				<option disabled>_ Most Popular _______________________</option>
+
 				<?php /* For a new tournament (tid 0) the options are AJAX-built
 				         on format selection (edit_formatType), which appends
 				         Custom itself — rendering it here too would let it be
 				         picked before the rebuild wipes the select. */ ?>
 				<?php if($formatID == FORMAT_MATCH): ?>
 					<option <?=optionValue(RANKING_CUSTOM, $currentID)?> >
-						- Custom -
+						>>> Custom <<<
 					</option>
-				<?php endif ?>
-
-				<?php if($rankingTypesPopular != []): ?>
-					<option disabled>- Most Popular: ----------------</option>
 				<?php endif ?>
 
 				<?php foreach($rankingTypesPopular as $ID => $name):?>
@@ -820,7 +818,7 @@ function edit_tournamentRankingType($tournamentID = 0){
 				<?php endforeach ?>
 
 				<?php if($rankingTypesPopular != []): ?>
-					<option disabled>- By Name: ---------------------</option>
+					<option disabled>_ By Name __________________________</option>
 				<?php endif ?>
 
 				<?php foreach($rankingTypes as $ID => $name):?>
@@ -1500,6 +1498,8 @@ function edit_tournamentDisplayPerMatch($tournamentID = 0){
 	if($tournamentID !=  0){
 		$formatID = getTournamentFormat($tournamentID);
 		$displayStandingsPerMatch = readOption('T', $tournamentID, 'DISPLAY_STANDINGS_PER_MACH');
+	} else {
+		$displayStandingsPerMatch = 0;
 	}
 
 	if($formatID != FORMAT_MATCH){
@@ -3268,11 +3268,9 @@ function matchHistoryBar($matchInfo){
 			case "afterblow":
 				if($doubleTypes['afterblowType'] == 'deductive'){
 
-					// The breakdown is too wide for the column, so it goes in a tooltip.
 					$netPts = $exchange['scoreValue'] - $exchange['scoreDeduction'];
-					$breakdown = $exchange['scoreValue']." hit &minus; ".$exchange['scoreDeduction']." afterblow";
-					$exchanges[$i][$index1][1] = "<b data-tooltip class='has-tip exchange-tip' tabindex='0'
-						data-position='top' data-allow-html='true' title='{$breakdown}'>".$netPts."</b>";
+					$exchanges[$i][$index1][1] = "<b>".$netPts."</b>";
+					$exchanges[$i][$index1][2] = "[".$exchange['scoreValue']."-".$exchange['scoreDeduction']."]";
 
 				} else {
 
@@ -4388,17 +4386,19 @@ function displayFloorMapButton(){
 		return;
 	}
 
-	$imgHtml = "<img class='image-box' src='{$fullPath}'>";
+	$imgHtml = "<img src='{$fullPath}'>";
 ?>
 
-	<a class='button tiny alert hollow' id='floor-map-toggle-button'
-		onclick="logistics_toggleFloormap()">
+	<a class='button tiny alert hollow' id='floor-map-toggle-button' data-open="floor-map-reveal">
 		Event Map
 	</a>
 
-	<div class='hidden' id='floor-map'>
+	<div class='reveal' id='floor-map-reveal' data-reveal>
 		<?=$imgHtml?>
-	<BR><BR>
+			<!-- Reveal close button -->
+		<button class='close-button' data-close aria-label='Close modal' type='button'>
+			<span aria-hidden='true'>&times;</span>
+		</button>
 	</div>
 
 <?php

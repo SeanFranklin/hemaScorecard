@@ -96,34 +96,43 @@ if($tournamentID == null){
 		?>
 
 		<a name='group<?=$groupID?>'></a>
-		<h5>
-			<?=$pool['groupName']?>
-			<?php if($locationName != null): ?>
-				<em style="font-size:.8em">(<?=$locationName?>)</em>
-			<?php endif ?>
-			<?php if(ALLOW['EVENT_SCOREKEEP'] == true): ?>
-				<a style="font-size:.8em" onclick="toggleClass('check-in-<?=$groupID?>')">
-					Check Fighters In ↓
-				</a>
-			<?php endif ?>
-		</h5>
 
-		<div class='grid-x grid-margin-x' name='group<?=$groupID?>'>
+		<div class='callout grid-x grid-margin-x pool-match-group' name='group<?=$groupID?>'>
 
-			<?php
-			checkFightersIn($groupID);
+			<div class='medium-8 cell'>
+				<h5>
+					<?=$pool['groupName']?>
+					<?php if($locationName != null): ?>
+						<em style="font-size:.8em">(<?=$locationName?>)</em>
+					<?php endif ?>
+					<?php if(ALLOW['EVENT_SCOREKEEP'] == true): ?>
+						<a style="font-size:.8em" onclick="toggleClass('check-in-<?=$groupID?>')">
+							Check Fighters In ↓
+						</a>
+					<?php endif ?>
+				</h5>
 
-			foreach ($pool as $matchID => $match){
+				<?=checkFightersIn($groupID)?>
+			</div>
+
+			<div class='medium-4 cell hide-for-small-only text-right' style='vertical-align:top'>
+				<i><a href='#topOfPage' style='font-size: 0.7em;'>Back to Top</a></i>
+			</div>
+
+			<?php foreach ($pool as $matchID => $match){
 
 				if(gettype($match) == 'array' && isset($hide['match'][$matchID]) == false){
 
 					displayMatch($matchID, $match, $matchScores, $schoolIDs);
 				}
 			} ?>
+
+			<div class='large-12 cell show-for-small-only' style='margin-bottom: 10px;'>
+				<i><a href='#topOfPage'>Back to Top</a></i>
+			</div>
+
 		</div>
 
-		<a href='#topOfPage'>Back to Top</a>
-		<HR>
 
 	<?php endforeach ?>
 
@@ -263,8 +272,8 @@ function displayMatch($matchID,$match, $matchScores, $schoolIDs){
 	$winnerID = $match['winnerID'];
 
 	// Weights of the fonts for fighter 1 and 2
-	$t1 = "h6";
-	$t2 = "h6";
+	$t1 = "span";
+	$t2 = "span";
 
 	if(isset($match['endType'])){
 		$endType = $match['endType'];
@@ -284,9 +293,9 @@ function displayMatch($matchID,$match, $matchScores, $schoolIDs){
 			break;
 		case 'winner':
 			if($winnerID == $id1){
-				$t1 = "h5";
+				$t1 = "b";
 			} else if ($winnerID == $id2){
-				$t2 = "h5";
+				$t2 = "b";
 			}
 			break;
 		case null:
@@ -325,15 +334,17 @@ function displayMatch($matchID,$match, $matchScores, $schoolIDs){
 		</form>
 
 		<ul>
-			<li class='person fighter_1_color'>
-				<<?=$t1?>><?=$topName1?><BR><?=$bottomName1?></<?=$t1?>>
-				<<?=$t1?>><?=$score1?></<?=$t1?>>
+			<li class='match-roster-name person fighter_1_color'>
+				<<?=$t1?>><?=$topName1?>
+				<BR><?=$bottomName1?></<?=$t1?>>
+				<BR><<?=$t1?>><?=$score1?></<?=$t1?>>
 			</li>
 			<li class='versus-item'>
 				vs</li>
-			<li class='person fighter_2_color'>
-				<<?=$t2?>><?=$topName2?><BR><?=$bottomName2?></<?=$t2?>>
-				<<?=$t2?>><?=$score2?></<?=$t2?>>
+			<li class='match-roster-name fighter_2_color'>
+				<<?=$t2?>><?=$topName2?>
+				<BR><?=$bottomName2?></<?=$t2?>>
+				<BR><<?=$t2?>><?=$score2?></<?=$t2?>>
 			</li>
 		</ul>
 	</div>

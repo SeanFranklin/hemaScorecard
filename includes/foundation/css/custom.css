@@ -1103,18 +1103,19 @@ div.clickable:active:hover {
   align-items: center;
   text-align: left;
   justify-content: flex-start;
+  color: #6A89A7;
 }
 
 .drop-down-separator::before{
   content: '';
     width: 0.4em;
-  border-bottom: 1px solid #FFF;
+  border-bottom: 1px solid #6A89A7;
 }
 
 .drop-down-separator::after {
   content: '';
   flex: 10;
-  border-bottom: 1px solid #FFF;
+  border-bottom: 1px solid #6A89A7;
 }
 
 .drop-down-separator:not(:empty)::before {
@@ -1182,6 +1183,8 @@ table tr.match-queue{
 
 .conclude-match-button{
   border: 1px solid black;
+  color: black;
+  padding:0.7em 0 0.7em 0;
 }
 
 .link-table:hover{
@@ -1380,23 +1383,6 @@ table tr.match-queue{
 	display: block;
 	text-decoration: underline;
 	font-style: normal;
-}
-
-/* Unplayed matches: muted text and a dashed outline (fading the whole card made it unreadable) */
-.match-incomplete{
-	color: var(--hs-muted);
-}
-
-.match-item.match-incomplete{
-	border-style: dashed;
-}
-
-.match-ignore{
-	color:grey;
-}
-
-.match-doubleOut{
-	color: var(--hs-double-out);
 }
 
 .last-to-elims{
@@ -1892,12 +1878,43 @@ legend h4 {
 /* __ Match Styling ___________________________________________________________________________________ */
 /* ____________________________________________________________________________________________________ */
 
+.pool-match-group {
+  background-color: #e8ebef;
+  padding:0px;
+  padding-top:10px;
+  margin-bottom: 40px;
+}
+
+.match-roster-name{
+  font-size:0.8em;
+  line-height: 1.2;
+}
+
 .match-item {
   display:block;
   border-style:solid;
   border-width:1px;
   border-color: var(--hs-border);
   margin-bottom:1rem;
+  background-color: white;
+}
+
+/* Unplayed matches: muted text and a dashed outline (fading the whole card made it unreadable) */
+.match-incomplete{
+  /*color: var(--hs-muted);*/
+}
+
+.match-item.match-incomplete{
+  border-style: dashed;
+  background-color: #F3F3F6;
+}
+
+.match-ignore{
+  color:grey;
+}
+
+.match-doubleOut{
+  color: var(--hs-double-out);
 }
 
 /**.match-item:hover {

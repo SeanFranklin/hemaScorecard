@@ -264,19 +264,20 @@ function edit_formatType(tournamentID){
 				select.appendChild(option);
 
 				// Custom goes first so it is easy to find
+
+				var option = document.createElement('option');
+				option.disabled = true;
+				option.innerHTML = "_ Most Popular ________________";
+				select.appendChild(option);
+
 				if(formatID == FORMAT_MATCH){
 					var option = document.createElement('option');
 					option.value = RANKING_CUSTOM;
-					option.innerHTML = "- Custom -";
+					option.innerHTML = ">>> Custom <<<";
 					select.appendChild(option);
 				}
 
 				if(rankingTypes['popular'].length != 0){
-
-					var option = document.createElement('option');
-					option.disabled = true;
-					option.innerHTML = "- Most Popular: ----------------";
-					select.appendChild(option);
 
 					for(var i in rankingTypes['popular']){
 						var option = document.createElement('option');
@@ -287,7 +288,7 @@ function edit_formatType(tournamentID){
 
 					var option = document.createElement('option');
 					option.disabled = true;
-					option.innerHTML = "- By Name: ---------------------";
+					option.innerHTML = "_ By Name _____________________";
 					select.appendChild(option);
 				}
 
