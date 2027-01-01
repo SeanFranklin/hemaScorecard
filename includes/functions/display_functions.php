@@ -548,7 +548,7 @@ function edit_tournamentName($tournamentID){
 					<?php endif ?>
 
 					<option disabled>
-						- Most Popular: ----------------
+						_ Most Popular ______________
 					</option>
 
 					<?php foreach($weaponListPopular as $ID => $name): ?>
@@ -558,7 +558,7 @@ function edit_tournamentName($tournamentID){
 					<?php endforeach ?>
 
 					<option disabled>
-						- By Name: ---------------------
+						_ By Name ____________________
 					</option>
 
 					<?php foreach($weaponListName as $ID => $name): ?>
@@ -799,18 +799,16 @@ function edit_tournamentRankingType($tournamentID = 0){
 
 				<option disabled <?=$nullOptionSelected?>></option>
 
+				<option disabled>_ Most Popular _______________________</option>
+
 				<?php /* For a new tournament (tid 0) the options are AJAX-built
 				         on format selection (edit_formatType), which appends
 				         Custom itself — rendering it here too would let it be
 				         picked before the rebuild wipes the select. */ ?>
 				<?php if($formatID == FORMAT_MATCH): ?>
 					<option <?=optionValue(RANKING_CUSTOM, $currentID)?> >
-						- Custom -
+						>>> Custom <<<
 					</option>
-				<?php endif ?>
-
-				<?php if($rankingTypesPopular != []): ?>
-					<option disabled>- Most Popular: ----------------</option>
 				<?php endif ?>
 
 				<?php foreach($rankingTypesPopular as $ID => $name):?>
@@ -820,7 +818,7 @@ function edit_tournamentRankingType($tournamentID = 0){
 				<?php endforeach ?>
 
 				<?php if($rankingTypesPopular != []): ?>
-					<option disabled>- By Name: ---------------------</option>
+					<option disabled>_ By Name __________________________</option>
 				<?php endif ?>
 
 				<?php foreach($rankingTypes as $ID => $name):?>

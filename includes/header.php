@@ -801,7 +801,7 @@ function eventNameListSelectOptions($eventID){
 	// is the one that is selected.
 	$notAlreadySelected = 1;
 
-	echo "<option disabled>-- Recent & Upcoming -------------------------------</option>";
+	echo "<option disabled>__ Recent & Upcoming _______________________________</option>";
 
 	foreach($newList as $event){
 		if(compareDates($event['eventStartDate']) > 14){ continue; }
@@ -815,7 +815,7 @@ function eventNameListSelectOptions($eventID){
 	<?php
 	}
 
-	echo "<option disabled>-- Full List ---------------------------------------</option>";
+	echo "<option disabled>__ Full List ________________________________________</option>";
 
 	foreach($allList as $event){
 	?>
